@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu site pessoal</title>
+  <style>
+   
+    body {
+      background-color: rgb(91, 120, 200);
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .foto-de-perfil img {
+      width: 50px;
+      border-radius: 15%;
+      border: 3px solid #000;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #222;
+    }
+
+  
+    section {
+      background-color: rgb(220, 218, 156);
+      border: 4px solid #b39b35;
+      border-radius: 20px;
+      width: 80%;
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 30px;
+      box-shadow: 0 4px 10px rgba(34, 4, 4, 0.2);
+    }
+
+    
+    .container-sobre {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    .container-sobre img {
+      width: 160px;
+      height: 150px;
+      border-radius: 10%;
+      border: 2px solid #333;
+    }
+
+    .texto-sobre {
+      flex: 1;
+    }
+
+    .texto-sobre h2 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .texto-sobre p {
+      color: #222;
+      line-height: 1.4;
+    }
+
+    
+    .formacoes {
+      margin-top: 30px;
+    }
+
+    .formacoes h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .formacoes-icones {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      gap: 20px;
+      justify-content: start;
+    }
+
+    .formacoes-icones div {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #444;
+      transition: all 0.3s ease;
+    }
+
+    .formacoes-icones div img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .formacoes-icones div:hover {
+      border-color: #193b8f;
+      box-shadow: 0 0 15px rgba(25, 59, 143, 0.6);
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    .formacoes-icones div:hover img {
+      transform: scale(1.15);
+    }
+
+    
+    .servicos h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .servicos-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .servico {
+      background-color: rgb(232, 204, 232);
+      border: 3px solid #8a7291;
+      border-radius: 10px;
+      padding: 20px;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .servico h3 {
+      color: #4a2d5a;
+      margin-bottom: 10px;
+    }
+
+    .servico p {
+      color: #222;
+      line-height: 1.5;
+    }
+
+    .legenda {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .cor1, .cor2 {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #000;
+    }
+
+    .cor1 { background-color: rgb(152, 94, 169); } /* Roxo */
+    .cor2 { background-color: rgb(197, 181, 87); } /* Amarelo */
+
+    
+    .trajetoria {
+      text-align: center;
+    }
+
+    .trajetoria h2 {
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .linha-do-tempo {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .ponto {
+      background-color: rgb(197, 181, 87);
+      border: 3px solid #555;
+      color: #000;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ponto::after {
+      content: '';
+      position: absolute;
+      height: 4px;
+      width: 180px;
+      background-color: #555;
+      top: 50%;
+      left: 60px;
+      z-index: 0;
+    }
+
+    .ponto:last-child::after {
+      display: none;
+    }
+
+    .nivel {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    
+    .social-icons {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1000;
+    }
+
+    .social-icons img {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 3px solid #193b8f;
+      background-color: #e8e6ff;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.1);
+      box-shadow: 5px 5px 0 rgba(107, 47, 163, 0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="foto-de-perfil">
+      <img src="https://img.freepik.com/vetores-gratis/glifo-de-grade-de-globo-com-cursor-do-mouse_78370-4904.jpg?semt=ais_incoming&w=740&q=80" alt="image">
+    </div>
+    <h1>Meu site pessoal</h1>
+  </header>
+
+  
+  <section>
+    <div class="container-sobre">
+      <img src="WhatsApp Image 2025-11-17 at 13.57.00.jpeg" alt="minha foto">
+      <div class="texto-sobre">
+        <h2>Sobre mim</h2>
+        <p>Olá, meu nome é Gabriel, tenho 17 anos e gosto de aprender novas tecnologias e criar projetos com HTML e CSS.</p>
+      </div>
+    </div>
+
+    <div class="formacoes">
+      <h3>Formações:</h3>
+      <div class="formacoes-icones">
+        <div><img src="https://static.vecteezy.com/ti/vetor-gratis/p1/13313458-ilustracao-de-renderizacao-3d-de-icone-html-vetor.jpg" alt="HTML"></div>
+        <div><img src="https://img.icons8.com/stickers/1200/css3.jpg" alt="CSS"></div>
+        <div><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJuu0O0PfboD7apVd33JG9kd9aP45iW96IDW9NZM4zxkv2UTsAO5w8emrvdZiGr5-roH0&usqp=CAU" alt="JavaScript"></div>
+        <div><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1150px-React-icon.svg.png" alt="React"></div>
+        <div><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSK6hQraEaZYtdeKr4mFT4_0WnWEVbkXIshQ&s" alt="Design"></div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section class="servicos">
+    <h2>Serviços</h2>
+    <div class="servicos-container">
+      <div class="servico">
+        <h3>Desenvolvimento Web</h3>
+        <p>Criação de sites modernos e responsivos com HTML, CSS e JavaScript, voltados para empresas e portfólios pessoais.</p>
+      </div>
+      <div class="servico">
+        <h3>Design e Interface</h3>
+        <p>Criação de layouts atrativos e funcionais, com harmonia entre cores e uma boa experiência para o usuário.</p>
+      </div>
+    </div>
+
+    <div class="legenda">
+      <div class="cor1"></div><span>Serviços de tecnologia</span>
+      <div class="cor2"></div><span>Design e criatividade</span>
+    </div>
+  </section>
+
+  <!-- ======== POR ONDE PASSEI ======== -->
+  <section class="trajetoria">
+    <h2>Por onde passei?</h2>
+    <div class="linha-do-tempo">
+      <div>
+        <div class="ponto">EB</div>
+        <div class="nivel">FAP</div>
+      </div>
+      <div>
+        <div class="ponto">EM</div>
+        <div class="nivel">tecnico de inf. FAP</div>
+      </div>
+      <div>
+        <div class="ponto">ES</div>
+        <div class="nivel">em andamento</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== ÍCONES LATERAIS ======== -->
+  <footer>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+      </a>
+      <a href="https://instagram.com" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram">
+      </a>
+      <a href="https://wa.me/seunumero" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
